@@ -22,6 +22,9 @@ let lockMode = 'enter',
   entry = '',
   firstPin = '',
   fails = 0;
+// the pop-ups you type in: one that was open when the app locked opens again, words and all, after the PIN
+const TYPING = ['newOverlay', 'journalOverlay', 'reflOverlay'];
+let reopen = [];
 const wrapEl = document.querySelector('.wrap');
 function setLockText(title, msg, err) {
   $('lockTitle').textContent = title;
@@ -35,6 +38,7 @@ function lock(mode) {
   lockMode = mode || (pinRec ? 'enter' : 'create');
   entry = '';
   drawDots();
+  if ($('lockScreen').hidden) reopen = TYPING.filter(id => !$(id).hidden);
   document.querySelectorAll('.overlay').forEach(o => (o.hidden = true));
   document.body.classList.add('locked');
   wrapEl.inert = true;
@@ -61,6 +65,8 @@ function unlock() {
   $('lockScreen').hidden = true;
   entry = '';
   fails = 0;
+  reopen.forEach(show);
+  reopen = [];
   setTimeout(flushAch, 350);
 }
 function bad(msg) {
@@ -179,15 +185,18 @@ function eraseHistory() {
   clearDayKeys();
   state = blankState();
   achPending = [];
+  reopen = [];
   pickedI = null;
   editing = false;
   save();
 }
-// today's taps in the icon rows belong to the history being cleared
+// today's taps in the icon rows and unsaved reflections belong to the history being cleared
 function clearDayKeys() {
   bdState = { day: '', c: {} };
+  drafts = {};
   try {
     localStorage.removeItem(BEAD_KEY);
+    localStorage.removeItem(DRAFT_KEY);
   } catch (e) {}
 }
 function resetFoot() {

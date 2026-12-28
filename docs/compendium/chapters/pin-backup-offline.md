@@ -27,7 +27,7 @@ print(`Stored: ${saved}`);
 print(`Found the PIN ${found} in ${(performance.now() - t0).toFixed(1)} ms`);
 ```
 
-It keeps a curious person who picks up the phone out of the app. After two minutes in the background, it locks again.
+It keeps a curious person who picks up the phone out of the app. After two minutes in the background, it locks again; a reflection, intention or journal entry you were typing is still there after the PIN.
 
 ## Backups
 

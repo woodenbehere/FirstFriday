@@ -1,6 +1,6 @@
 // First Fridays service worker: works offline after the first visit.
 // Bump VERSION whenever you replace index.html so phones pick up the update.
-const VERSION = "firstfridays-v1";
+const VERSION = "firstfridays-v2";
 /* All the Parden Web Apps share one address (woodenbehere.github.io), so they share one set of caches:
    clear only this app's own old caches, never another app's (or a compendium's). */
 const OWN_CACHE = k => k.startsWith('firstfridays-v');

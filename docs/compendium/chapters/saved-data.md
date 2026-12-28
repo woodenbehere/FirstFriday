@@ -11,6 +11,7 @@ Everything is in one object, `state`, saved on the phone. There's no server: cle
 | `firstfridays-theme` | Auto, Light or Dark |
 | `firstfridays-data-lang`, `-size` | English or Latin, and the text size |
 | `firstfridays-data-beads` | Today's taps in the icon rows |
+| `firstfridays-data-drafts` | Reflections being written and not yet saved |
 
 ## One nine
 

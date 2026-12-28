@@ -5,7 +5,8 @@
      firstfridays-theme       "auto" | "light" | "dark"
      firstfridays-data-lang   "en" | "la"   (the prayer sheet's language)
      firstfridays-data-size   0–6           (the a / A text size step)
-     firstfridays-data-beads  today's icon-row counts (BeadState) */
+     firstfridays-data-beads  today's icon-row counts (BeadState)
+     firstfridays-data-drafts reflections being written: { "<nine id>:<friday>": text } */
 
 /** What's marked for one First Friday. Everything is the moment it was marked (ISO time), except
  *  confession, which is the day it was made ("2027-01-02"). Absent = not marked. */

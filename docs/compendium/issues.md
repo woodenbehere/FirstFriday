@@ -1,9 +1,4 @@
-Found by hand while writing this book. Each says where to look and what could be done.
-
-## [medium] [Data safety] Locking hides a reflection that's being written
-[[lock]] closes every pop-up. If the app has been in the background for more than two minutes while a reflection was open, the words stay in the hidden box, but opening the reflection again replaces them with what was last saved.
-
-**Fix:** keep an unsaved draft when locking, and put it back when the reflection is opened again.
+Found by hand while writing this book. Each says where to look and what could be done. The first one found, that locking the app could lose a half-written reflection, was fixed in v2.
 
 ## [low] [Reminders] The app can't remind you by itself
 A web page can't send a notification without a server. **Add to Calendar** ([[fridays/0430-calendar-file.js]]) leaves that to the phone's own calendar. How well opening the file works depends on the phone.

@@ -1,5 +1,9 @@
 # Changelog
 
+## v2 (28 December 2026)
+
+- Words you're typing are no longer lost when the app locks: a reflection, a new nine's intention or a journal entry opens again after the PIN. An unsaved reflection is also kept if the phone closes the app.
+
 ## v1 (28 December 2026)
 
 First version.

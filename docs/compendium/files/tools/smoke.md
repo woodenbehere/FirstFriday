@@ -32,7 +32,7 @@ A "smoke test" is the quick check that nothing is on fire: it doesn't test every
 **The prayers**: the sheet opens on Reparation, steps by **Prayed ›**, picks up where it was after closing, and marks the Friday when it's finished. Then every step of every set is opened, to check that it has words and isn't wider than the screen.
 
 @@ "await step('the promises'"
-**The other screens**: the twelve promises, the calendar file (nine entries, no line over 75 bytes), the achievements, the journal, and that a damaged backup is refused.
+**The other screens**: the twelve promises, the calendar file (nine entries, no line over 75 bytes), that a half-written reflection survives locking and closing the app, the achievements, the journal, and that a damaged backup is refused.
 
 @@ "await step('a missed Friday'"
 **A missed Friday** shows the note. **The ninth Friday** is celebrated and fills the heart. Last, the page must not scroll sideways.

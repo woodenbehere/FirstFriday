@@ -14,14 +14,17 @@ See [[pin-backup-offline]].
 @@ lockMode
 **`lockMode`**: what the keypad is doing: `enter`, `create`, `confirm` (the second time), `change` (the current PIN first) or `clear` (the PIN to clear history). **`entry`**: the digits so far.
 
+@@ TYPING
+**`TYPING`** and **`reopen`**: the three pop-ups with a text box. If one is open when the app locks, it opens again after the PIN with its words still in it.
+
 @@ setLockText
 **`setLockText`** and **`drawDots`**: the lock card's words, and the four dots filling as digits go in.
 
 @@ lock
-**`lock(mode)`**: closes every pop-up, blurs the page, makes it unreachable to touch and to screen readers (`inert`), and shows the lock card worded for the mode. When making a PIN, it says plainly what the PIN does and doesn't do: it keeps others out of the app, but the prayers aren't encrypted, so keep the phone itself locked too. Cancel appears only when changing the PIN or clearing history; Forgot PIN only when entering it.
+**`lock(mode)`**: notes which pop-up was being typed in, closes them all, blurs the page, makes it unreachable to touch and to screen readers (`inert`), and shows the lock card worded for the mode. When making a PIN, it says plainly what the PIN does and doesn't do: it keeps others out of the app, but the prayers aren't encrypted, so keep the phone itself locked too. Cancel appears only when changing the PIN or clearing history; Forgot PIN only when entering it.
 
 @@ unlock
-**`unlock()`**: the reverse, and then any achievement that was waiting gets its pop-up ([[flushAch]]).
+**`unlock()`**: the reverse: it opens again the pop-up that was being typed in, and then any achievement that was waiting gets its pop-up ([[flushAch]]).
 
 @@ bad
 **`bad(msg)`**: shakes the dots, clears them and shows the message in crimson. (The class is removed and the element's size read before adding it again, which restarts the animation even if it just ran.)
@@ -49,7 +52,7 @@ The keypad, and a keyboard's number keys and Backspace while the lock card is up
 **`eraseHistory()`**: back to an empty app: every nine, reflection, journal entry, prayer said and achievement, and any achievement still waiting for its pop-up. Used by Clear history and by Erase and start over.
 
 @@ clearDayKeys
-**`clearDayKeys()`**: removes today's taps in the icon rows (`-beads`), which belong to the history being cleared, so nothing is lit when you begin again the same day. The language and text size stay: they're settings, not history.
+**`clearDayKeys()`**: removes today's taps in the icon rows (`-beads`) and unsaved reflections (`-drafts`), which belong to the history being cleared, so nothing is lit when you begin again the same day. The language and text size stay: they're settings, not history.
 
 
 @@ resetFoot

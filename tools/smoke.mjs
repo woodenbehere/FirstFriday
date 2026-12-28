@@ -233,6 +233,24 @@ for (const width of [344, 390, 884])
       if ((ics.match(/BEGIN:VEVENT/g) || []).length !== 9) throw new Error('expected 5 Fridays and 4 Confessions');
       if (ics.split('\r\n').some(l => Buffer.byteLength(l) > 75)) throw new Error('a line is over 75 bytes');
     });
+    await step('locking keeps the words being written', async () => {
+      const words = () => pg.evaluate(() => $('reflText').value);
+      await tap('#reflOpen');
+      await pg.fill('#reflText', 'Half a thought');
+      await pg.evaluate(() => lock());
+      await must('locking left the reflection on screen', () => $('reflOverlay').hidden && !$('lockScreen').hidden);
+      for (const k of '1234') await tap(`#keypad [data-k="${k}"]`);
+      await pg.waitForTimeout(400);
+      await must('the reflection did not open again', () => !$('reflOverlay').hidden);
+      if ((await words()) !== 'Half a thought') throw new Error('the words were lost by locking');
+      await goTo(2027, 5, 7, 16); // as if the phone had closed the app
+      await tap('#reflOpen');
+      if ((await words()) !== 'Half a thought') throw new Error('the words were lost by closing the app');
+      await tap('#reflCancel');
+      await tap('#reflOpen');
+      if ((await words()) !== '') throw new Error('Cancel did not let the words go');
+      await tap('#reflCancel');
+    });
     await step('achievements', async () => {
       await tap('#achOpen');
       await pg.waitForTimeout(250);
