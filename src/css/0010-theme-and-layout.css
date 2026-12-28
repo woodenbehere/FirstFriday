@@ -1,0 +1,214 @@
+/* Colors, light/dark themes, fonts and page layout */
+/* Layout: one centered column on phones (two columns on an unfolded foldable or tablet).
+   The hero is the Sacred Heart with the nine Fridays around it. */
+:root {
+  --bg: #f8f1ec;
+  --paper: #fffcf9;
+  --ink: #2b1518;
+  --muted: #75605d;
+  --line: #ead9d0;
+  --crimson: #9c1530;
+  --accent: #9c1530; /* crimson for words: lighter in the dark theme, so it stays readable */
+  --crimson-deep: #650c1e;
+  --crimson-light: #cf4a5c;
+  --link: #8a4a10;
+  --link-soft: #f9ead6;
+  --gold: #d19a35;
+  --gold-ink: #4d3508;
+  --thorn: #7a6244;
+  --glow: rgba(214, 90, 40, 0.5);
+  --bead: #f1e4dc;
+  --bead-edge: #c2a99c;
+  --shadow: 0 1px 2px rgba(42, 26, 28, 0.06), 0 8px 24px rgba(42, 26, 28, 0.07);
+  --note: #fbecd2;
+  --note-ink: #68470f;
+  --f-display: 'Marcellus', 'Trajan Pro', Georgia, serif;
+  --f-body: 'EB Garamond', Garamond, Georgia, 'Times New Roman', serif;
+  --f-ui: 'Jost', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #170c0f;
+    --paper: #231418;
+    --ink: #f6eae5;
+    --muted: #b39d9b;
+    --line: #40282d;
+    --crimson: #c52a44;
+    --accent: #f0808a;
+    --crimson-deep: #7f1428;
+    --crimson-light: #f0808a;
+    --link: #f2b36a;
+    --link-soft: #38231a;
+    --gold: #e3b04f;
+    --gold-ink: #2c1d05;
+    --thorn: #a58a63;
+    --glow: rgba(255, 120, 60, 0.55);
+    --bead: #321e22;
+    --bead-edge: #6d4f50;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.3);
+    --note: #32220f;
+    --note-ink: #f0d398;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --bg: #170c0f;
+  --paper: #231418;
+  --ink: #f6eae5;
+  --muted: #b39d9b;
+  --line: #40282d;
+  --crimson: #c52a44;
+  --accent: #f0808a;
+  --crimson-deep: #7f1428;
+  --crimson-light: #f0808a;
+  --link: #f2b36a;
+  --link-soft: #38231a;
+  --gold: #e3b04f;
+  --gold-ink: #2c1d05;
+  --thorn: #a58a63;
+  --glow: rgba(255, 120, 60, 0.55);
+  --bead: #321e22;
+  --bead-edge: #6d4f50;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.3);
+  --note: #32220f;
+  --note-ink: #f0d398;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 17px;
+  line-height: 1.55;
+}
+.wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.cols {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+@media (min-width: 760px) {
+  .wrap {
+    max-width: 1000px;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.eyebrow {
+  font-family: var(--f-ui);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+}
+h1 {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(27px, 7.4vw, 40px);
+  line-height: 1.1;
+  margin: 4px 0 0;
+  text-wrap: balance;
+  letter-spacing: 0.01em;
+}
+.theme-btn {
+  flex: none;
+  min-width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-family: var(--f-ui);
+  font-size: 13px;
+  padding: 0 14px;
+  color: var(--muted);
+}
+.install-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  background: var(--crimson);
+  border-color: var(--crimson);
+  font-weight: 500;
+  padding: 0 14px;
+}
+.lock-btn {
+  padding: 0;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+}
+.head-btns {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+/* small phones: the header buttons shrink */
+@media (max-width: 430px) {
+  .install-btn span {
+    display: none;
+  }
+  .install-btn {
+    padding: 0;
+    width: 44px;
+    justify-content: center;
+  }
+}
+@media (max-width: 360px) {
+  .head-btns {
+    gap: 6px;
+  }
+  .theme-btn {
+    min-width: 40px;
+    height: 40px;
+  }
+  .lock-btn {
+    width: 40px;
+  }
+}
+/* when the phone asks for less motion: no animations or transitions anywhere */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

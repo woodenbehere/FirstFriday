@@ -1,0 +1,270 @@
+/* The Sacred Heart and its nine Fridays, and the Friday card */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.heart {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  overflow: visible;
+}
+.heart.idle {
+  cursor: pointer;
+}
+.heart-cap {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: 19px;
+  text-align: center;
+}
+.ray {
+  fill: var(--line);
+  transition: fill 0.8s;
+}
+.ray.on {
+  fill: var(--gold);
+}
+.halo {
+  fill: var(--bg);
+}
+/* the heart: pale until it fills */
+.h-base {
+  fill: var(--bead);
+}
+.hg-a {
+  stop-color: #ef5a5f;
+}
+.hg-b {
+  stop-color: #b8172f;
+}
+.hg-c {
+  stop-color: #760c20;
+}
+.h-edge {
+  fill: none;
+  stroke: var(--crimson);
+  stroke-width: 2.4;
+}
+.h-cross {
+  fill: var(--gold);
+}
+.fl-o {
+  fill: var(--bead);
+  stroke: var(--bead-edge);
+  stroke-width: 1.4;
+}
+.fl-i {
+  fill: none;
+}
+.flames.lit .fl-o {
+  fill: #ee8a2b;
+  stroke: #c65a14;
+}
+.flames.lit .fl-i {
+  fill: #fbd56a;
+}
+.thorn {
+  fill: none;
+  stroke: var(--thorn);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.thorn.b {
+  stroke: color-mix(in srgb, var(--thorn) 70%, #000);
+  stroke-width: 2.4;
+}
+.thorn-spike {
+  fill: var(--thorn);
+}
+.h-wound,
+.h-drop {
+  fill: #5d0716;
+}
+.h-drop {
+  fill: #e8404f;
+  stroke: #5d0716;
+  stroke-width: 0.8;
+}
+.the-heart.whole {
+  filter: drop-shadow(0 0 12px var(--glow));
+}
+.the-heart.beat .h-full,
+.the-heart.beat .flames {
+  animation: beat 0.9s ease-in-out 2;
+}
+@keyframes beat {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.55;
+  }
+}
+/* the nine Fridays */
+.fri {
+  cursor: pointer;
+  outline: none;
+}
+.fri .hit {
+  fill: transparent;
+}
+.fri .disc {
+  fill: var(--paper);
+  stroke: var(--bead-edge);
+  stroke-width: 1.4;
+}
+.fri .sel-ring {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 2.4;
+}
+.heart:not(.idle) .fri.sel .sel-ring {
+  stroke: var(--gold);
+}
+.fri:focus-visible .sel-ring {
+  stroke: var(--link);
+}
+.fri.kept .disc {
+  fill: var(--crimson);
+  stroke: var(--crimson-deep);
+}
+.fri.today .disc {
+  fill: var(--link-soft);
+  stroke: var(--gold);
+  stroke-width: 2.6;
+}
+.fri.missed .disc {
+  fill: transparent;
+  stroke-dasharray: 3 3;
+}
+.fri text {
+  text-anchor: middle;
+  font-family: var(--f-ui);
+  fill: var(--ink);
+}
+.fri .fd {
+  font-size: 17px;
+  font-weight: 600;
+}
+.fri .fm {
+  font-size: 11.5px;
+  fill: var(--muted);
+}
+.fri.kept .fm {
+  fill: #fff;
+}
+.fri.missed .fd {
+  fill: var(--muted);
+}
+.fri .mini {
+  fill: #fff;
+}
+.fri .mini-f {
+  fill: #fbd56a;
+}
+
+/* the Friday card */
+.card {
+  background: var(--paper);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 16px 18px;
+}
+.card h2 {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 25px;
+  line-height: 1.15;
+  margin: 4px 0 0;
+}
+.fc-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.fc-top .link-btn {
+  min-height: 32px;
+  padding: 2px 0;
+}
+.away {
+  margin: 2px 0 0;
+  font-family: var(--f-ui);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--accent);
+}
+.card .lead {
+  margin: 12px 0 14px;
+}
+.day-note {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--note);
+  color: var(--note-ink);
+  font-size: 16px;
+  line-height: 1.45;
+}
+.verse {
+  margin: 12px 0 14px;
+}
+.verse p {
+  margin: 0;
+  font-style: italic;
+  font-size: 18.5px;
+  line-height: 1.4;
+}
+.verse cite {
+  font-family: var(--f-ui);
+  font-style: normal;
+  font-size: 13px;
+  color: var(--muted);
+}
+.part {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 58px;
+  padding: 7px 0;
+  border: none;
+  border-top: 1px solid var(--line);
+  background: none;
+  text-align: left;
+}
+.part .box {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--bead-edge);
+  color: #fff;
+}
+.part.on .box {
+  background: var(--crimson);
+  border-color: var(--crimson);
+}
+.part.wait .box {
+  border-style: dashed;
+}
+.part b {
+  display: block;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.part small {
+  font-family: var(--f-ui);
+  font-size: 13px;
+  color: var(--muted);
+}
+.refl-open {
+  display: block;
+  margin: 6px auto -8px;
+}

@@ -1,0 +1,12 @@
+{
+  "data": "The words: prayers in English and Latin, the five sets, the promises, and a verse for each Friday",
+  "core": "Settings, the saved state, the date calculations, how a nine stands, and turning written prayers into lines",
+  "heart": "The Sacred Heart on the main screen and the nine Fridays around it",
+  "home": "The main screen's cards: the Friday, intention, numbers, missed note, history, and render()",
+  "fridays": "Marking a Friday, reflections, beginning a nine, and the calendar file",
+  "prayers": "The prayer sheet: sets, icon rows, swiping, game controller, finishing, resuming, text size and Latin",
+  "promises": "The Promises sheet",
+  "achievements": "The achievements, how they're earned, and their medals",
+  "ui": "Pop-ups, the yes / no box, toasts, petals, the celebration, and saving a file",
+  "app": "Theme, backup, intentions journal, install, PIN lock and start-up"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "First Fridays",
+  "short_name": "First Fridays",
+  "description": "Keep the nine First Fridays in reparation to the Sacred Heart of Jesus: Mass, Communion, Confession, the Holy Hour and the prayers. Works offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f8f1ec",
+  "theme_color": "#9c1530",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

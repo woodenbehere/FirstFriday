@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#9c1530">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="First Fridays">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<style>*{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<title>First Fridays</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap">
+<style>
+/*@@CSS@@*/</style>
+</head>
+<body class="locked">
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">The Sacred Heart</div>
+      <h1>First Fridays</h1>
+    </div>
+    <div class="head-btns">
+      <button class="theme-btn install-btn" id="installBtn" hidden aria-label="Install this app on your home screen">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg><span>Install</span>
+      </button>
+      <button class="theme-btn lock-btn" id="lockNowBtn" aria-label="Lock the page" title="Lock">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="11" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><circle cx="12" cy="16" r="1.4" fill="currentColor" stroke="none"/></svg>
+      </button>
+      <button class="theme-btn lock-btn" id="journalBtn" aria-label="Open intentions journal" title="Intentions journal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2.5v3M15 2.5v3M9 11h6M9 15h4"/></svg>
+      </button>
+      <button class="theme-btn" id="themeBtn" aria-label="Change light or dark mode">Auto</button>
+    </div>
+  </header>
+
+  <div class="cols">
+    <div class="col col-a">
+      <section class="hero" aria-label="Your nine First Fridays">
+        <svg class="heart" id="heart" viewBox="0 0 360 360" role="group" aria-label="The nine Fridays around the Sacred Heart"></svg>
+        <p class="heart-cap" id="heartCap" aria-live="polite"></p>
+      </section>
+      <section class="card" id="fridayCard" aria-label="The First Friday"></section>
+    </div>
+    <div class="col col-b">
+      <div class="note" id="missNote" hidden></div>
+      <div class="actions">
+        <button class="btn primary" id="prayBtn">The Prayers</button>
+        <button class="btn" id="promBtn">The Promises</button>
+        <button class="btn" id="calBtn" hidden>Add to Calendar</button>
+        <button class="btn" id="newBtn" hidden>Begin a New Nine</button>
+      </div>
+      <section class="intent" id="intentCard" aria-label="Your intention"></section>
+      <section class="stats" id="stats" aria-label="Your progress"></section>
+      <section class="ach-card" id="achCard" aria-label="Achievements"></section>
+      <div class="sync">Your history is saved on this phone only.
+        <div class="sync-links">
+          <button class="link-btn" id="exportBtn">Save a backup</button>
+          <button class="link-btn" id="importBtn">Restore a backup</button>
+          <button class="link-btn" id="changePinBtn">Change PIN</button>
+          <button class="link-btn danger" id="clearHistBtn">Clear history</button>
+          <input type="file" id="importFile" accept=".json,application/json" hidden>
+        </div></div>
+      <section class="history">
+        <h2>Your First Fridays</h2>
+        <ul class="hist-list" id="hist"></ul>
+      </section>
+    </div>
+  </div>
+  <footer class="site-foot">
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v@@VERSION@@</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=First%20Fridays" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+  </footer>
+</div>
+
+<div class="lock" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <div class="lock-card">
+    <div class="lock-medal" aria-hidden="true"><svg width="34" height="34" viewBox="-80 -92 160 160" ><path d="M0,62 C-74,14 -72,-44 -34,-44 C-15,-44 -4,-32 0,-20 C4,-32 15,-44 34,-44 C72,-44 74,14 0,62Z" fill="#e3bd66"/><path d="M-3.5,-90 h7 v13 h12 v7 h-12 v28 h-7 v-28 h-12 v-7 h12z" fill="#e3bd66"/></svg></div>
+    <h2 id="lockTitle">Enter your PIN</h2>
+    <p class="noscript-note" id="noJsNote">This preview can’t run the tracker. On an iPhone, open it from a web address in Safari instead of from Files, Messages or Mail.</p>
+    <p class="lock-msg" id="lockMsg" aria-live="polite"></p>
+    <div class="dots" id="pinDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="keypad" id="keypad">
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+      <button class="ghost" id="lockCancel" style="visibility:hidden">Cancel</button><button data-k="0">0</button><button class="ghost" data-k="del" aria-label="Delete last digit">⌫</button>
+    </div>
+    <div class="lock-foot" id="lockFoot"><button class="link-btn" id="forgotBtn" hidden>Forgot PIN?</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="prayOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="prayTitle">
+    <div class="sheet-head"><div class="head-left"><h3 id="prayTitle">Today’s Prayers</h3><button class="lang-btn" id="langBtn" data-lang="en" aria-label="Show prayers in Latin"><span data-l="en">English</span><span data-l="la">Latin</span></button></div><div class="head-right"><div class="size-btns" role="group" aria-label="Prayer text size"><button id="sizeDown" aria-label="Smaller prayer text"><span style="font-size:15px">a</span></button><button id="sizeUp" aria-label="Larger prayer text"><span style="font-size:22px">A</span></button></div><button class="close" id="prayClose" aria-label="Close prayers">×</button></div></div>
+    <div class="set-tabs" id="setTabs" role="group" aria-label="Choose the prayers"></div>
+    <div id="prayBody"></div>
+  </div>
+</div>
+
+<div class="overlay" id="newOverlay" hidden>
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="newTitle">
+    <h3 id="newTitle">Begin the nine First Fridays</h3>
+    <label class="label field-gap" for="newStart">First Friday number one</label>
+    <select id="newStart"></select>
+    <p class="meta" id="newMeta"></p>
+    <label class="label field-gap" for="newIntent">Your intention</label>
+    <textarea id="newIntent" placeholder="Who or what are you praying for?"></textarea>
+    <div id="newPick"></div>
+    <div class="row"><button class="btn" id="newCancel">Cancel</button><button class="btn primary" id="newGo">Begin</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="confOverlay" hidden>
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="confTitle">
+    <h3 id="confTitle">Confession</h3>
+    <p class="meta" id="confMeta"></p>
+    <label class="label field-gap" for="confDate">The day you went</label>
+    <input type="date" id="confDate">
+    <p class="form-err" id="confErr" role="alert"></p>
+    <div class="row"><button class="btn" id="confCancel">Cancel</button><button class="btn primary" id="confSave">Mark it</button></div>
+    <div class="under"><button class="link-btn" id="confPray">Prayers for Confession</button><button class="link-btn danger" id="confRemove" hidden>Take it off</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="promOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="promTitle">
+    <div class="sheet-head"><h3 id="promTitle">The Promises</h3><button class="close" id="promClose" aria-label="Close the promises">×</button></div>
+    <div id="promBody" class="prayer"></div>
+  </div>
+</div>
+
+<div class="overlay" id="installOverlay" hidden>
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <h3 id="installTitle">Add to your home screen</h3>
+    <p class="meta" style="margin:6px 0 14px">First Fridays opens like an app, works offline, and keeps your progress on this phone.</p>
+    <ol class="install-steps" id="installSteps"></ol>
+    <div class="row"><button class="btn primary" id="installDone">Got it</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="journalOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="journalTitle">
+    <div class="sheet-head"><h3 id="journalTitle">Intentions journal</h3><button class="close" id="journalClose" aria-label="Close journal">×</button></div>
+    <p class="meta" style="margin:0 0 14px">Write down intentions as they come to you. When it’s time to begin a new nine, pick one from here.</p>
+    <label class="label" for="journalInput">New intention</label>
+    <textarea id="journalInput" placeholder="Someone or something to pray for…" style="margin-top:6px;min-height:80px"></textarea>
+    <div class="row" style="margin-top:8px;display:flex"><button class="btn primary" id="journalAdd" style="flex:1">Add to journal</button></div>
+    <div id="journalList" style="margin-top:18px"></div>
+  </div>
+</div>
+
+<div class="overlay" id="reflOverlay" hidden>
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="reflTitle">
+    <h3 id="reflTitle">Reflection</h3>
+    <p class="meta" id="reflMeta" style="margin:4px 0 12px"></p>
+    <label class="label" for="reflText">What stayed with you this First Friday?</label>
+    <textarea id="reflText" class="notepad" placeholder="A word from Mass, a line of a prayer, a thought after Communion…"></textarea>
+    <div class="row"><button class="btn" id="reflCancel">Cancel</button><button class="btn primary" id="reflSave">Save reflection</button></div>
+    <div style="text-align:center;margin-top:6px"><button class="link-btn danger" id="reflDelete" hidden>Delete reflection</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="restoreOverlay" hidden>
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="restoreTitle">
+    <div class="popup-day" id="restoreTitle">Restore this backup?</div>
+    <p class="meta" style="margin:8px 0 0">Everything on this phone will be replaced by the backup. This can’t be undone.</p>
+    <div class="restore-cmp">
+      <div><span class="label">In the backup</span><p id="restoreFile"></p></div>
+      <div><span class="label">On this phone now</span><p id="restoreHere"></p></div>
+    </div>
+    <div class="row"><button class="btn" id="restoreNo">Keep what’s here</button><button class="btn rose" id="restoreYes">Replace with backup</button></div>
+    <div class="row" style="margin-top:8px;justify-content:center"><button class="link-btn" id="restoreSaveFirst">Save a backup of this phone first</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="achOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="achTitle">
+    <div class="sheet-head"><h3 id="achTitle">Achievements</h3><button class="close" id="achClose" aria-label="Close achievements">×</button></div>
+    <p class="meta" id="achSub" style="margin:0 0 4px"></p>
+    <div id="achBody"></div>
+  </div>
+</div>
+
+<div class="overlay" id="achDetailOverlay" hidden>
+  <div class="sheet dialog ach-detail" role="dialog" aria-modal="true" aria-labelledby="achDTitle">
+    <div id="achDMedal"></div>
+    <h3 id="achDTitle"></h3>
+    <p id="achDDesc"></p>
+    <div id="achDProg"></div>
+    <div class="row"><button class="btn primary" id="achDClose">Close</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="achNewOverlay" hidden>
+  <div class="sheet dialog celeb" role="dialog" aria-modal="true" aria-labelledby="achNewTitle" style="padding-top:20px">
+    <h3 id="achNewTitle">Achievement earned</h3>
+    <div class="ach-new" id="achNewList"></div>
+    <div class="row"><button class="btn" id="achNewAll">See all</button><button class="btn primary" id="achNewDone">Thanks be to God</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="celebOverlay" hidden>
+  <div class="sheet dialog celeb" role="dialog" aria-modal="true" aria-labelledby="celebTitle">
+    <svg width="84" height="84" viewBox="-80 -92 160 160" aria-hidden="true"><path d="M0,62 C-74,14 -72,-44 -34,-44 C-15,-44 -4,-32 0,-20 C4,-32 15,-44 34,-44 C72,-44 74,14 0,62Z" fill="var(--crimson)"/><path d="M-3.5,-90 h7 v13 h12 v7 h-12 v28 h-7 v-28 h-12 v-7 h12z" fill="var(--crimson)"/></svg>
+    <h3 id="celebTitle">The nine are kept</h3>
+    <p id="celebText">You have received Holy Communion on nine First Fridays in a row, in reparation to the Sacred Heart of Jesus. Heart of Jesus, hope of those who die in Thee, have mercy on us.</p>
+    <div class="row"><button class="btn primary" id="celebDone">Amen</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="confirmOverlay" hidden>
+  <div class="sheet dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+    <h3 id="confirmTitle">Are you sure?</h3>
+    <p id="confirmText"></p>
+    <div class="row"><button class="btn" id="confirmNo">Cancel</button><button class="btn rose" id="confirmYes">Yes</button></div>
+  </div>
+</div>
+
+<script>
+/*@@JS@@*/</script>
+</body>
+</html>
