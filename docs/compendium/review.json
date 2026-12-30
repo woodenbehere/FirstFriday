@@ -1,8 +1,8 @@
 {
- ".github/workflows/check.yml::^": "b1b08718d7",
+ ".github/workflows/check.yml::^": "ef56efd89e",
  "eslint.config.mjs::^": "4e07ce345e",
  "manifest.webmanifest::^": "9becd678cd",
- "package.json::^": "66d8eba3c8",
+ "package.json::^": "0c1b03fdee",
  "src/css/0010-theme-and-layout.css::\"/* small phones: the header buttons shrink */\"": "9e435397a7",
  "src/css/0010-theme-and-layout.css::\"/* when the phone asks for less motion: no animations or transitions anywhere */\"": "0507091644",
  "src/css/0010-theme-and-layout.css::\"@media (min-width: 760px)\"": "82fe06e68a",

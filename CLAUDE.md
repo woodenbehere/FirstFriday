@@ -32,3 +32,4 @@ The app's source is `src/` (see CODEMAP.md). `index.html` is built from it; **ne
 - New screens: add smoke screenshots (`node tools/smoke.mjs --out=/tmp/smk && python3 tools/compendium-shots.py /tmp/smk`) and captions in `shots.json`.
 - Fixed items come off `docs/compendium/issues.md`; new findings go on.
 - `node tools/compendium.mjs --check` and `node tools/try-check.js` must pass before pushing.
+- `marked` and `acorn` are pinned to exact versions in `check.yml` and `package.json`, because another version can write `compendium/data/` differently and fail CI. If `--check` fails on GitHub but passes here, compare versions first.
